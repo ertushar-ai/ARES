@@ -1,0 +1,15 @@
+# Python 3.12 (see model_reference/pyproject.toml)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+opencv-python-headless>=4.9
+transformers>=4.40
+
+# Model training and evaluation
+torch>=2.5
+torchvision>=0.20
+numpy>=2.0
+pyarrow>=17
+Pillow>=10
+matplotlib>=3.9
+pytest>=8

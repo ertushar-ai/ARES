@@ -1,0 +1,842 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090b">
+
+    <title>ARES | Planetary Mission Control</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+
+        <a class="brand" href="#overview">
+            <div class="brand-icon">A</div>
+
+            <div class="brand-copy">
+                <h2>ARES<span>.</span></h2>
+                <p>PLANETARY SYSTEMS</p>
+            </div>
+        </a>
+
+        <div class="sidebar-label">MISSION WORKSPACE</div>
+
+        <nav class="side-nav">
+            <span class="nav-indicator" aria-hidden="true"></span>
+
+            <a class="nav-link active" href="#overview">
+                <span class="nav-symbol">◈</span>
+                <span>Overview</span>
+            </a>
+
+            <a class="nav-link" href="#input">
+                <span class="nav-symbol">↥</span>
+                <span>Image acquisition</span>
+            </a>
+
+            <a class="nav-link" href="#analysis">
+                <span class="nav-symbol">▧</span>
+                <span>Terrain analysis</span>
+            </a>
+
+            <a class="nav-link" href="#risk">
+                <span class="nav-symbol">⌁</span>
+                <span>Risk assessment</span>
+            </a>
+
+            <a class="nav-link" href="#navigation">
+                <span class="nav-symbol">⌖</span>
+                <span>Route planning</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-mission">
+                <span class="mini-status"></span>
+
+                <div>
+                    <p>ACTIVE MISSION</p>
+                    <h3>ARES-001</h3>
+                </div>
+            </div>
+
+            <p class="sidebar-version">
+                ARES EXPLORATION SYSTEM · V1.0
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-workspace">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>MISSION CONTROL</span>
+                <span class="breadcrumb-divider">/</span>
+                <strong id="current-section">OVERVIEW</strong>
+            </div>
+
+            <div class="topbar-right">
+                <span class="mission-chip">MISSION 001</span>
+
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    SYSTEM ONLINE
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="workspace-content">
+
+            <!-- MAIN CINEMATIC MISSION VIEW -->
+
+            <section class="mission-stage" id="overview">
+
+                <div class="stage-background"></div>
+                <div class="stage-shade"></div>
+                <div class="stage-grid"></div>
+
+                <div class="stage-heading">
+
+                    <span class="stage-kicker">
+                        <i></i>
+                        PLANETARY EXPLORATION INITIATIVE
+                    </span>
+
+                    <h1>
+                        Beyond the<br>
+                        <span>known terrain.</span>
+                    </h1>
+
+                    <p>
+                        Mapping the Martian surface. Understanding the terrain.
+                        <br>
+                        Exploring potential paths forward.
+                    </p>
+
+                    <a href="#input" class="hero-cta">
+                        OPEN MISSION WORKSPACE <span>→</span>
+                    </a>
+
+                </div>
+
+
+                <!-- TELEMETRY -->
+
+                <div class="glass-panel telemetry-panel">
+
+                    <div class="panel-heading">
+                        <span>SYSTEM TELEMETRY</span>
+                        <span class="panel-code">SYS / 01</span>
+                    </div>
+
+                    <div class="telemetry-values">
+
+                        <div>
+                            <span class="data-label">PROCESSING DEVICE</span>
+                            <strong id="device">--</strong>
+                        </div>
+
+                        <div>
+                            <span class="data-label">IMAGE RESOLUTION</span>
+                            <strong id="resolution">--</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="telemetry-status">
+
+                        <span class="data-label">SEGMENTATION STATUS</span>
+
+                        <strong>
+                            <i class="orange-dot"></i>
+                            <span id="seg-status">Waiting</span>
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TERRAIN OVERVIEW -->
+
+                <div class="glass-panel terrain-overview">
+
+                    <div class="panel-heading">
+                        <span>TERRAIN OVERVIEW</span>
+                        <span class="panel-code">VIS / 02</span>
+                    </div>
+
+                    <div class="terrain-overview-content">
+
+                        <div class="terrain-ring">
+                            <div class="ring-track"></div>
+                            <div class="ring-progress"></div>
+
+                            <div class="ring-center">
+                                <strong id="classified-count">--</strong>
+                                <span>CLASSIFIED</span>
+                            </div>
+                        </div>
+
+                        <div class="terrain-overview-copy">
+                            <span>AI TERRAIN MODEL</span>
+                            <strong>4 CLASSES</strong>
+                            <small>SOIL · BEDROCK · SAND · ROCK</small>
+                        </div>
+
+                    </div>
+
+                    <div class="overview-divider"></div>
+
+                    <div class="terrain-overview-label">
+                        <span>TERRAIN COMPOSITION</span>
+                        <span>PIXEL DISTRIBUTION</span>
+                    </div>
+
+                    <div class="terrain-grid" id="terrain-results">
+
+                        <div class="terrain-card">
+                            <span class="terrain-color soil"></span>
+                            <p>01 / SOIL</p>
+                            <h2>--%</h2>
+                        </div>
+
+                        <div class="terrain-card">
+                            <span class="terrain-color bedrock"></span>
+                            <p>02 / BEDROCK</p>
+                            <h2>--%</h2>
+                        </div>
+
+                        <div class="terrain-card">
+                            <span class="terrain-color sand"></span>
+                            <p>03 / SAND</p>
+                            <h2>--%</h2>
+                        </div>
+
+                        <div class="terrain-card">
+                            <span class="terrain-color rock"></span>
+                            <p>04 / BIG ROCK</p>
+                            <h2>--%</h2>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INPUT IMAGE -->
+
+                <div class="glass-panel image-panel input-panel" id="input">
+
+                    <div class="panel-heading">
+                        <span>INPUT IMAGE</span>
+                        <span class="panel-code">SOURCE / 01</span>
+                    </div>
+
+                    <div class="preview-frame">
+
+                        <img id="original-image" alt="Original Mars terrain" hidden>
+
+                        <p class="placeholder" id="original-placeholder">
+                            <span class="placeholder-icon">▧</span>
+                            Awaiting surface imagery
+                        </p>
+
+                        <div class="preview-meta">
+                            <span>◫ <span id="file-name">NO IMAGE SELECTED</span></span>
+                            <span>ARES / INPUT</span>
+                        </div>
+
+                    </div>
+
+                    <div class="upload-controls" id="drop-area">
+
+                        <input type="file" id="image-input" accept="image/png,image/jpeg">
+
+                        <label for="image-input" class="upload-button">
+                            SELECT IMAGE <span>↗</span>
+                        </label>
+
+                        <span class="upload-hint">PNG / JPG · MAX 10 MB</span>
+
+                    </div>
+
+                    <button id="analyze-btn" disabled>
+                        ANALYZE TERRAIN <span>→</span>
+                    </button>
+
+                    <p id="message" class="message">
+                        Awaiting image input.
+                    </p>
+
+                </div>
+
+
+                <!-- SEGMENTATION OUTPUT -->
+
+                <div class="glass-panel image-panel output-panel" id="analysis">
+
+                    <div class="panel-heading">
+                        <span>ANALYSIS OUTPUT</span>
+
+                        <span class="analysis-indicator">
+                            <i></i>
+                            <span>AWAITING DATA</span>
+                        </span>
+                    </div>
+
+                    <div class="preview-frame output-frame">
+
+                        <img id="overlay-image" alt="Terrain segmentation overlay" hidden>
+
+                        <p class="placeholder" id="overlay-placeholder">
+                            <span class="placeholder-icon">◉</span>
+                            Segmentation output will appear here
+                        </p>
+
+                        <div class="preview-meta">
+                            <span>◫ MODEL OUTPUT</span>
+                            <span>ARES / SEGMENTATION</span>
+                        </div>
+
+                    </div>
+
+                    <div class="output-caption">
+                        <span>RESNET-18 U-NET</span>
+                        <span>4 TERRAIN CATEGORIES</span>
+                    </div>
+
+                </div>
+
+
+                <!-- MISSION SUMMARY -->
+
+                <div class="mission-summary">
+
+                    <div class="summary-wave">
+                        <svg viewBox="0 0 140 45" preserveAspectRatio="none">
+                            <path d="M0 26 L10 17 L20 32 L30 24 L40 10 L50 17 L60 31 L70 23 L80 15 L90 21 L100 34 L110 23 L120 28 L130 18 L140 22"/>
+                        </svg>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>TERRAIN RISK</span>
+                        <strong class="summary-risk">AWAITING</strong>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-item">
+                        <span>PATH COST (EST.)</span>
+                        <strong id="path-cost">--</strong>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-item">
+                        <span>PATH LENGTH (EST.)</span>
+                        <strong id="path-length">-- px</strong>
+                    </div>
+
+                    <a href="#risk" class="summary-action">
+                        VIEW RISK MAP <span>→</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- RISK ASSESSMENT -->
+
+            <section class="workspace-section" id="risk">
+
+                <div class="section-title">
+
+                    <div>
+                        <p class="eyebrow">03 / TRAVERSABILITY INTELLIGENCE</p>
+                        <h2>Terrain risk mapping</h2>
+
+                        <p class="section-description">
+                            Image-based estimation of terrain traversal cost.
+                        </p>
+                    </div>
+
+                    <span class="module-status" id="risk-status">
+                        AWAITING ANALYSIS
+                    </span>
+
+                </div>
+
+
+                <div class="risk-workspace">
+
+                    <div class="glass-panel risk-map-panel">
+
+                        <div class="panel-heading">
+                            <span>TRAVERSABILITY FIELD</span>
+                            <span class="panel-code">256 × 256 / PIXEL GRID</span>
+                        </div>
+
+                        <div class="risk-image-container">
+
+                            <canvas id="risk-canvas" width="256" height="256" hidden></canvas>
+
+                            <p class="placeholder" id="risk-placeholder">
+                                Terrain risk visualization will appear here after image analysis.
+                            </p>
+
+                        </div>
+
+                        <div class="risk-legend">
+                            <div><i class="legend-color low"></i> LOW COST</div>
+                            <div><i class="legend-color medium"></i> MEDIUM COST</div>
+                            <div><i class="legend-color high"></i> HIGH COST</div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="glass-panel risk-profile">
+
+                        <div class="panel-heading">
+                            <span>TERRAIN COST PROFILE</span>
+                            <span class="panel-code">RISK / 03</span>
+                        </div>
+
+                        <div class="risk-stat">
+                            <div>
+                                <i class="risk-indicator low"></i>
+                                <span>LOW-COST TERRAIN</span>
+                            </div>
+                            <strong id="low-risk">--%</strong>
+                        </div>
+
+                        <div class="risk-stat">
+                            <div>
+                                <i class="risk-indicator medium"></i>
+                                <span>MEDIUM-COST TERRAIN</span>
+                            </div>
+                            <strong id="medium-risk">--%</strong>
+                        </div>
+
+                        <div class="risk-stat">
+                            <div>
+                                <i class="risk-indicator high"></i>
+                                <span>HIGH-COST TERRAIN</span>
+                            </div>
+                            <strong id="high-risk">--%</strong>
+                        </div>
+
+                        <p class="risk-note">
+                            Experimental image-based estimates.
+                            Not a certified rover safety assessment.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ROUTE PLANNING -->
+
+            <section class="workspace-section" id="navigation">
+
+                <div class="section-title">
+
+                    <div>
+                        <p class="eyebrow">04 / NAVIGATION SIMULATION</p>
+                        <h2>Path exploration</h2>
+
+                        <p class="section-description">
+                            Select two locations on the risk map to simulate a lower-cost route.
+                        </p>
+                    </div>
+
+                    <span class="module-status" id="route-status">
+                        AWAITING POINTS
+                    </span>
+
+                </div>
+
+
+                <div class="glass-panel navigation-banner">
+
+                    <div class="navigation-icon">⌖</div>
+
+                    <div>
+                        <span class="eyebrow">ROUTE COMPUTATION / A*</span>
+                        <h3>Define your exploration path.</h3>
+
+                        <p>
+                            Choose a starting point and a destination on the generated risk map above.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="route-instructions">
+                    <p><span class="point-marker start-marker">S</span> Select starting point</p>
+                    <p><span class="point-marker goal-marker">G</span> Select destination</p>
+                </div>
+
+
+                <div class="route-selection">
+
+                    <div class="glass-panel selection-card">
+                        <p>START COORDINATE</p>
+                        <h3 id="start-point">Not selected</h3>
+                    </div>
+
+                    <div class="glass-panel selection-card">
+                        <p>DESTINATION COORDINATE</p>
+                        <h3 id="end-point">Not selected</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="route-buttons">
+
+                    <button id="find-path-btn" disabled>
+                        COMPUTE EXPLORATION PATH <span>→</span>
+                    </button>
+
+                    <button id="reset-route-btn" class="reset-button" disabled>
+                        RESET POINTS
+                    </button>
+
+                </div>
+
+
+                <div class="route-results">
+
+                    <div class="glass-panel route-result-card">
+                        <p>PATH TRAVERSAL COST</p>
+                        <h2 id="path-cost-display">--</h2>
+                    </div>
+
+                    <div class="glass-panel route-result-card">
+                        <p>APPROXIMATE PATH LENGTH</p>
+                        <h2 id="path-length-display">-- px</h2>
+                    </div>
+
+                </div>
+
+
+                <p id="route-message" class="message">
+                    Complete terrain analysis before selecting route points.
+                </p>
+
+                <p class="risk-note">
+                    A* operates on a 2D image grid using experimental terrain costs.
+                    The calculated path is a simulation, not a real rover command
+                    or a guarantee of physical safety.
+                </p>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="workspace-footer">
+
+                <div class="footer-brand">ARES<span>.</span></div>
+
+                <p>AUTONOMOUS ROVER EXPLORATION SYSTEM</p>
+
+                <p>EXPERIMENTAL PLANETARY TERRAIN INTELLIGENCE</p>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+
+<!-- SIDEBAR NAVIGATION -->
+
+<script>
+(() => {
+
+    const navLinks = Array.from(
+        document.querySelectorAll(".nav-link")
+    );
+
+    const navIndicator = document.querySelector(".nav-indicator");
+    const navContainer = document.querySelector(".side-nav");
+
+    const risk = document.getElementById("risk");
+    const navigation = document.getElementById("navigation");
+
+    const currentSectionLabel = document.getElementById("current-section");
+
+    if (
+        !navLinks.length ||
+        !navIndicator ||
+        !navContainer ||
+        !risk ||
+        !navigation
+    ) {
+        return;
+    }
+
+    let activeSection = "overview";
+    let programmaticScroll = false;
+    let scrollTicking = false;
+    let unlockTimer = null;
+
+
+    // Update the active link, indicator and breadcrumb together.
+
+    function setActiveNavigation(id) {
+
+        const activeLink = navLinks.find(link => {
+            return link.getAttribute("href") === "#" + id;
+        });
+
+        if (!activeLink) return;
+
+        activeSection = id;
+
+        navLinks.forEach(link => {
+            link.classList.toggle("active", link === activeLink);
+        });
+
+        const linkRect = activeLink.getBoundingClientRect();
+        const navRect = navContainer.getBoundingClientRect();
+
+        const indicatorTop =
+            linkRect.top - navRect.top + navContainer.scrollTop;
+
+        navIndicator.style.transform =
+            `translate3d(0, ${indicatorTop}px, 0)`;
+
+        navIndicator.style.height = `${linkRect.height}px`;
+
+        if (currentSectionLabel) {
+
+            const label = activeLink.querySelector("span:nth-child(2)");
+
+            if (label) {
+                currentSectionLabel.textContent =
+                    label.textContent.trim().toUpperCase();
+            }
+
+        }
+    }
+
+
+    // Handle all internal navigation links ourselves.
+    // Prevent native anchor scrolling from competing with navigation state.
+
+    document.addEventListener("click", event => {
+
+        const link = event.target.closest('a[href^="#"]');
+
+        if (!link) return;
+
+        const id = link.getAttribute("href").slice(1);
+        const target = document.getElementById(id);
+
+        if (!target) return;
+
+        const isNavigationLink = navLinks.some(nav => {
+            return nav.getAttribute("href") === "#" + id;
+        });
+
+        if (!isNavigationLink) return;
+
+        event.preventDefault();
+
+        // Activate the clicked destination immediately.
+
+        setActiveNavigation(id);
+
+        // Update the URL without triggering another native scroll.
+
+        if (window.location.hash !== "#" + id) {
+            history.pushState(null, "", "#" + id);
+        }
+
+        // Lock scroll-based navigation while smooth scrolling is running.
+
+        programmaticScroll = true;
+
+        if (unlockTimer) {
+            clearTimeout(unlockTimer);
+        }
+
+        // Fallback unlock in case scrollend is not fired.
+
+        unlockTimer = setTimeout(() => {
+            programmaticScroll = false;
+            unlockTimer = null;
+        }, 1800);
+
+        // Scroll to the selected section.
+
+        target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, true);
+
+
+    // Release the lock when the browser finishes smooth scrolling.
+
+    document.addEventListener("scrollend", () => {
+
+        if (!programmaticScroll) return;
+
+        programmaticScroll = false;
+
+        if (unlockTimer) {
+            clearTimeout(unlockTimer);
+            unlockTimer = null;
+        }
+
+    });
+
+
+    // Update navigation during manual scrolling only.
+
+    function updateNavigationOnScroll() {
+
+        if (programmaticScroll) return;
+
+        const riskTop = risk.getBoundingClientRect().top;
+        const navigationTop = navigation.getBoundingClientRect().top;
+
+        if (navigationTop <= 190) {
+
+            setActiveNavigation("navigation");
+
+        } else if (riskTop <= 190) {
+
+            setActiveNavigation("risk");
+
+        } else if (
+            activeSection === "input" ||
+            activeSection === "analysis"
+        ) {
+
+            // Keep the selected Overview panel active.
+            // Do not switch tabs while scrolling within Overview.
+
+            return;
+
+        } else {
+
+            // The user has manually returned above Risk Assessment.
+
+            setActiveNavigation("overview");
+
+        }
+
+    }
+
+
+    window.addEventListener("scroll", () => {
+
+        if (scrollTicking || programmaticScroll) return;
+
+        scrollTicking = true;
+
+        window.requestAnimationFrame(() => {
+
+            updateNavigationOnScroll();
+
+            scrollTicking = false;
+
+        });
+
+    }, { passive: true });
+
+
+    // Reposition the indicator after viewport changes.
+
+    window.addEventListener("resize", () => {
+        setActiveNavigation(activeSection);
+    });
+
+
+    // Support browser back/forward navigation.
+
+    window.addEventListener("popstate", () => {
+
+        const id = window.location.hash.slice(1);
+        const target = document.getElementById(id);
+
+        if (!target || !navLinks.some(link => {
+            return link.getAttribute("href") === "#" + id;
+        })) {
+            return;
+        }
+
+        setActiveNavigation(id);
+
+        programmaticScroll = true;
+
+        target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        if (unlockTimer) {
+            clearTimeout(unlockTimer);
+        }
+
+        unlockTimer = setTimeout(() => {
+            programmaticScroll = false;
+            unlockTimer = null;
+        }, 1800);
+
+    });
+
+
+    // Initial state.
+
+    const initialSection = window.location.hash.slice(1);
+
+    if (navLinks.some(link => {
+        return link.getAttribute("href") === "#" + initialSection;
+    })) {
+        setActiveNavigation(initialSection);
+    } else {
+        setActiveNavigation("overview");
+    }
+
+})();
+</script>
+
+</body>
+</html>
