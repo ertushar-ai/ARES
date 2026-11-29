@@ -27,8 +27,9 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# Generated model artifacts and datasets
+# Local database and generated model/data artifacts
+/app/backend/ares_data.db
 /model_reference/checkpoints/
 /model_reference/data/raw/
 /model_reference/data/processed/
-/model_reference/results/
+ares_data.db

@@ -1,0 +1,177 @@
+{
+  "test_min3": {
+    "images": 286,
+    "unet": {
+      "mIoU": 0.7809,
+      "pixel_accuracy": 0.9718,
+      "iou": {
+        "soil": 0.9615,
+        "bedrock": 0.9354,
+        "sand": 0.9272,
+        "big rock": 0.2992
+      },
+      "recall": {
+        "soil": 0.9696,
+        "bedrock": 0.9756,
+        "sand": 0.9726,
+        "big rock": 0.9714
+      },
+      "precision": {
+        "soil": 0.9914,
+        "bedrock": 0.9579,
+        "sand": 0.9521,
+        "big rock": 0.3019
+      },
+      "pixel_share": {
+        "soil": 0.5135,
+        "bedrock": 0.2239,
+        "sand": 0.2619,
+        "big rock": 0.0007
+      }
+    },
+    "all_soil_baseline": {
+      "mIoU": 0.1284,
+      "pixel_accuracy": 0.5135,
+      "iou": {
+        "soil": 0.5135,
+        "bedrock": 0.0,
+        "sand": 0.0,
+        "big rock": 0.0
+      },
+      "recall": {
+        "soil": 1.0,
+        "bedrock": 0.0,
+        "sand": 0.0,
+        "big rock": 0.0
+      },
+      "precision": {
+        "soil": 0.5135,
+        "bedrock": 0.0,
+        "sand": 0.0,
+        "big rock": 0.0
+      },
+      "pixel_share": {
+        "soil": 0.5135,
+        "bedrock": 0.2239,
+        "sand": 0.2619,
+        "big rock": 0.0007
+      }
+    },
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        3640040,
+        24712,
+        89277,
+        1
+      ],
+      [
+        26449,
+        1596956,
+        4482,
+        9046
+      ],
+      [
+        5015,
+        45518,
+        1861990,
+        1853
+      ],
+      [
+        139,
+        0,
+        0,
+        4713
+      ]
+    ],
+    "per_image_accuracy_quartiles": [
+      0.973,
+      1.0,
+      1.0
+    ]
+  },
+  "test_min1": {
+    "images": 321,
+    "unet": {
+      "mIoU": 0.6447,
+      "pixel_accuracy": 0.9094,
+      "iou": {
+        "soil": 0.8936,
+        "bedrock": 0.7892,
+        "sand": 0.8198,
+        "big rock": 0.0761
+      },
+      "recall": {
+        "soil": 0.9257,
+        "bedrock": 0.9081,
+        "sand": 0.8825,
+        "big rock": 0.4613
+      },
+      "precision": {
+        "soil": 0.9626,
+        "bedrock": 0.8577,
+        "sand": 0.9202,
+        "big rock": 0.0835
+      },
+      "pixel_share": {
+        "soil": 0.4586,
+        "bedrock": 0.3089,
+        "sand": 0.2305,
+        "big rock": 0.002
+      }
+    },
+    "all_soil_baseline": {
+      "mIoU": 0.1146,
+      "pixel_accuracy": 0.4586,
+      "iou": {
+        "soil": 0.4586,
+        "bedrock": 0.0,
+        "sand": 0.0,
+        "big rock": 0.0
+      },
+      "recall": {
+        "soil": 1.0,
+        "bedrock": 0.0,
+        "sand": 0.0,
+        "big rock": 0.0
+      },
+      "precision": {
+        "soil": 0.4586,
+        "bedrock": 0.0,
+        "sand": 0.0,
+        "big rock": 0.0
+      },
+      "pixel_share": {
+        "soil": 0.4586,
+        "bedrock": 0.3089,
+        "sand": 0.2305,
+        "big rock": 0.002
+      }
+    },
+    "confusion_matrix_rows_true_cols_pred": [
+      [
+        5153575,
+        255583,
+        153814,
+        4108
+      ],
+      [
+        180820,
+        3405658,
+        58003,
+        106017
+      ],
+      [
+        15587,
+        302583,
+        2469776,
+        10524
+      ],
+      [
+        3774,
+        6696,
+        2371,
+        10998
+      ]
+    ]
+  }
+}

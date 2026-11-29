@@ -1,0 +1,120 @@
+{
+  "test_min3": {
+    "images": 286,
+    "original": {
+      "mIoU": 0.7809,
+      "pixel_accuracy": 0.9718,
+      "iou": {
+        "soil": 0.9615,
+        "bedrock": 0.9354,
+        "sand": 0.9272,
+        "big rock": 0.2992
+      },
+      "recall": {
+        "soil": 0.9696,
+        "bedrock": 0.9756,
+        "sand": 0.9726,
+        "big rock": 0.9714
+      },
+      "precision": {
+        "soil": 0.9914,
+        "bedrock": 0.9579,
+        "sand": 0.9521,
+        "big rock": 0.3019
+      },
+      "pixel_share": {
+        "soil": 0.5135,
+        "bedrock": 0.2239,
+        "sand": 0.2619,
+        "big rock": 0.0007
+      }
+    },
+    "finetuned": {
+      "mIoU": 0.8429,
+      "pixel_accuracy": 0.9786,
+      "iou": {
+        "soil": 0.9745,
+        "bedrock": 0.9381,
+        "sand": 0.9458,
+        "big rock": 0.5134
+      },
+      "recall": {
+        "soil": 0.984,
+        "bedrock": 0.9768,
+        "sand": 0.9694,
+        "big rock": 0.9808
+      },
+      "precision": {
+        "soil": 0.9901,
+        "bedrock": 0.9595,
+        "sand": 0.9749,
+        "big rock": 0.5186
+      },
+      "pixel_share": {
+        "soil": 0.5135,
+        "bedrock": 0.2239,
+        "sand": 0.2619,
+        "big rock": 0.0007
+      }
+    }
+  },
+  "test_min1": {
+    "images": 321,
+    "original": {
+      "mIoU": 0.6447,
+      "pixel_accuracy": 0.9094,
+      "iou": {
+        "soil": 0.8936,
+        "bedrock": 0.7892,
+        "sand": 0.8198,
+        "big rock": 0.0761
+      },
+      "recall": {
+        "soil": 0.9257,
+        "bedrock": 0.9081,
+        "sand": 0.8825,
+        "big rock": 0.4613
+      },
+      "precision": {
+        "soil": 0.9626,
+        "bedrock": 0.8577,
+        "sand": 0.9202,
+        "big rock": 0.0835
+      },
+      "pixel_share": {
+        "soil": 0.4586,
+        "bedrock": 0.3089,
+        "sand": 0.2305,
+        "big rock": 0.002
+      }
+    },
+    "finetuned": {
+      "mIoU": 0.6589,
+      "pixel_accuracy": 0.9159,
+      "iou": {
+        "soil": 0.9019,
+        "bedrock": 0.794,
+        "sand": 0.8327,
+        "big rock": 0.107
+      },
+      "recall": {
+        "soil": 0.938,
+        "bedrock": 0.917,
+        "sand": 0.8742,
+        "big rock": 0.4525
+      },
+      "precision": {
+        "soil": 0.959,
+        "bedrock": 0.8554,
+        "sand": 0.946,
+        "big rock": 0.123
+      },
+      "pixel_share": {
+        "soil": 0.4586,
+        "bedrock": 0.3089,
+        "sand": 0.2305,
+        "big rock": 0.002
+      }
+    }
+  }
+}

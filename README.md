@@ -1,63 +1,31 @@
-# ARES — AI-Powered Mars Terrain Analysis & Rover Navigation
+# ARES
 
-ARES (Autonomous Rover Exploration System) is an AI-powered planetary exploration project designed to analyze Martian terrain and assist in autonomous rover navigation.
+ARES (Autonomous Rover Exploration System) is a planetary terrain analysis and rover navigation demonstration. It combines a web-based mission dashboard with a FastAPI backend and a deep-learning terrain segmentation model.
 
-The system uses deep learning-based image segmentation to identify different terrain types in Mars surface images and provides terrain analysis, risk assessment, and simulated path planning.
+## Features
 
-## Key Features
+- Segment Mars surface imagery into soil, bedrock, sand, and big rock.
+- Validate uploaded images against Mars rover imagery using CLIP.
+- Display terrain statistics and risk visualizations.
+- Plan simulated rover routes and view mission telemetry in an interactive dashboard.
+- Keep mission and recent frame history temporarily in process memory; the backend does not persist this data to a database or files.
 
-- **Mars Terrain Segmentation:** Identifies soil, bedrock, sand, and big rock regions using a pretrained deep learning model.
-- **Image Validation:** Uses CLIP-based visual similarity to help reject images that do not resemble Martian or planetary rover imagery.
-- **Terrain Analysis:** Calculates the distribution and percentage of detected terrain classes.
-- **Risk Assessment:** Generates a terrain-based risk visualization.
-- **Autonomous Route Planning:** Uses an A* pathfinding algorithm to calculate a simulated rover route.
-- **Path Analysis:** Displays route traversal cost and approximate path length.
-- **Interactive Dashboard:** Provides a visual interface for image analysis, terrain monitoring, and navigation.
+## Technology
 
-## Technology Stack
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Python, FastAPI
+- **Vision:** PyTorch U-Net with a ResNet-18 encoder, OpenCV, and CLIP
+- **Model research and training:** `model_reference/`
 
-| Component | Technology |
-|---|---|
-| Frontend | HTML, CSS, JavaScript |
-| Backend | Python, FastAPI |
-| Deep Learning | PyTorch |
-| Segmentation Architecture | U-Net with ResNet-18 encoder |
-| Image Validation | CLIP |
-| Computer Vision | OpenCV |
-| Navigation | A* Pathfinding |
-
-## Terrain Classes
-
-ARES identifies four terrain categories:
-
-- Soil
-- Bedrock
-- Sand
-- Big Rock
-
-## How It Works
-
-1. Upload a planetary surface image.
-2. The image validator checks whether the image resembles Mars rover imagery.
-3. The segmentation model predicts terrain classes for each pixel.
-4. The system generates a terrain segmentation mask and terrain statistics.
-5. Terrain information is used to generate risk analysis.
-6. The route planner calculates a simulated path between selected locations.
-
-## Project Structure
+## Project layout
 
 ```text
 ARES/
 ├── app/
 │   ├── backend/
 │   │   ├── main.py
-│   │   └── services/
-│   │       └── segmentation.py
+│   │   └── services/segmentation.py
 │   └── frontend/
-│       ├── assets/
-│       ├── index.html
-│       ├── style.css
-│       └── script.js
 ├── model_reference/
 │   ├── scripts/
 │   ├── src/
@@ -67,62 +35,68 @@ ARES/
 └── README.md
 ```
 
-## Running the Project
+## Run the application
 
-ARES requires Python 3.12 or a compatible Python version and the necessary model files.
+Use Python 3.12 or a compatible version.
 
-### 1. Clone the repository
+1. Clone the repository and enter its directory:
 
-```bash
-git clone https://github.com/ertushar-ai/ARES.git
-cd ARES
-```
+   ```bash
+   git clone https://github.com/ertushar-ai/ARES.git
+   cd ARES
+   ```
 
-### 2. Create a virtual environment
+2. Create and activate a virtual environment, then install the application dependencies:
 
-```bash
-python -m venv .venv
-```
+   ```bash
+   python -m venv .venv
+   ```
 
-Activate it on Windows:
+   Windows:
 
-```cmd
-.venv\Scripts\activate
-```
+   ```cmd
+   .venv\Scripts\activate
+   ```
 
-### 3. Install dependencies
+   macOS/Linux:
 
-```bash
-pip install -r requirements.txt
-```
+   ```bash
+   source .venv/bin/activate
+   ```
 
-Install a PyTorch build compatible with your system and GPU if required.
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
 
-### 4. Start the backend
+3. Provide the trained segmentation checkpoint at `model_reference/checkpoints/unet_finetuned.pt`. The checkpoint and training data are intentionally not stored in Git. For model and data setup, see [model_reference/README.md](model_reference/README.md).
 
-```bash
-python -m uvicorn app.backend.main:app --reload --host 127.0.0.1 --port 8000
-```
+4. Make the `openai/clip-vit-base-patch32` model available in the local Hugging Face Transformers cache. The backend loads it with local-only mode and does not download it at startup.
 
-### 5. Start the frontend
+5. Start the backend from the repository root:
 
-Open another terminal:
+   ```bash
+   python -m uvicorn app.backend.main:app --reload --host 127.0.0.1 --port 8000
+   ```
 
-```cmd
-cd app\frontend
-python -m http.server 5500
-```
+6. In a second terminal, serve the frontend:
 
-Open the application:
+   ```bash
+   cd app/frontend
+   python -m http.server 5500
+   ```
 
-http://127.0.0.1:5500/
+   Open [http://127.0.0.1:5500](http://127.0.0.1:5500) in your browser.
 
-**Note:** This lightweight repository does not include the large model checkpoints and processed datasets. Refer to [ARES-Source-Code](https://github.com/ertushar-ai/ARES-Source-Code) for the complete project files and model setup instructions.
+The backend API documentation is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Mission and frame data exist only in the running backend process and are cleared when it stops. The backend retains up to 500 recent frames or 64 MiB of frame data, whichever limit is reached first.
 
-## Project Status
+## Model reference
 
-ARES is an experimental planetary terrain analysis and rover navigation demonstration. Its route planning is simulated and should not be considered a flight-ready rover navigation system.
+The `model_reference` directory contains the segmentation model source, training/evaluation scripts, and tests. Its data and checkpoints are large local artifacts and are excluded from Git. Follow [model_reference/README.md](model_reference/README.md) for details.
 
-## License
+## Large files and GitHub
 
-See the LICENSE file for applicable licensing information.
+Git does not support ignore rules based on file size. This repository ignores model checkpoints and raw/processed training data by path. GitHub's regular Git push limit is **100 MiB per file**; it is not a 10 MB limit. Files already committed remain in Git history even after being ignored, so avoid committing large data or model artifacts in the first place.
+
+## Status and limitations
+
+ARES is an experimental demonstration. Route planning is simulated and must not be used as flight-ready rover navigation.

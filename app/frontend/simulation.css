@@ -1,0 +1,1154 @@
+
+/* ==========================================
+   ARES 3D SIMULATION
+   Dedicated simulator stylesheet
+========================================== */
+
+.ares-sim-section {
+    --sim-orange: #f18a45;
+    --sim-orange-light: #ffad70;
+    --sim-panel: #111419;
+    --sim-border: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   MAIN CONSOLE
+========================================== */
+
+.ares-sim-console {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--sim-border);
+    border-radius: 12px;
+    background: #080a0d;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+}
+
+.ares-sim-toolbar {
+    min-height: 52px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: #101318;
+    border-bottom: 1px solid var(--sim-border);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    color: #aaa39d;
+}
+
+.ares-sim-toolbar-left,
+.ares-sim-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ares-sim-toolbar-left > span:last-child,
+#ares-sim-clock {
+    color: #f2eee9;
+}
+
+.ares-sim-divider {
+    color: #555b62;
+}
+
+.ares-sim-live-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #7bc98a;
+    box-shadow: 0 0 10px rgba(123, 201, 138, 0.7);
+    animation: ares-sim-pulse 1.8s infinite;
+}
+
+@keyframes ares-sim-pulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 10px rgba(123, 201, 138, 0.7);
+    }
+
+    50% {
+        opacity: 0.45;
+        box-shadow: 0 0 3px rgba(123, 201, 138, 0.3);
+    }
+}
+
+/* ==========================================
+   3D VIEWPORT
+========================================== */
+
+.ares-sim-viewport {
+    position: relative;
+    width: 100%;
+    height: 560px;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(180deg, #e7b48f 0%, #8d4e39 100%);
+}
+
+.ares-sim-pip {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    bottom: 54px;
+    display: flex;
+    gap: 10px;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.ares-sim-pip-card {
+    width: 220px;
+    padding: 7px 7px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    background: rgba(8, 10, 13, 0.72);
+    backdrop-filter: blur(8px);
+}
+
+.ares-sim-pip-card span {
+    display: block;
+    margin-bottom: 5px;
+    color: #ffad70;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ares-sim-pip-card canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+    background: #171b20;
+}
+
+#ares-sim-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    touch-action: none;
+}
+
+.ares-sim-viewport::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(7, 9, 12, 0.22) 0%,
+        transparent 20%,
+        transparent 72%,
+        rgba(7, 9, 12, 0.3) 100%
+    );
+}
+
+/* ==========================================
+   LOADING SCREEN
+========================================== */
+
+.ares-sim-loading {
+    position: absolute;
+    z-index: 10;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    background: #0c0e12;
+    color: #f2eee9;
+    font-family: "Space Grotesk", sans-serif;
+    text-align: center;
+}
+
+.ares-sim-loading strong {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.ares-sim-loading span {
+    font-size: 11px;
+    color: #aaa39d;
+}
+
+.ares-sim-loader {
+    width: 35px;
+    height: 35px;
+    margin-bottom: 8px;
+    border: 2px solid rgba(241, 138, 69, 0.2);
+    border-top-color: var(--sim-orange);
+    border-radius: 50%;
+    animation: ares-sim-spin 0.8s linear infinite;
+}
+
+@keyframes ares-sim-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================
+   VIEWPORT HUD
+========================================== */
+
+.ares-sim-overlay {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 135px;
+    padding: 12px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 5px;
+    background: rgba(8, 10, 13, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    pointer-events: none;
+}
+
+.ares-sim-overlay span {
+    color: #aaa39d;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+.ares-sim-overlay strong {
+    color: #f2eee9;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.ares-sim-overlay-top-left {
+    top: 18px;
+    left: 18px;
+}
+
+.ares-sim-overlay-top-right {
+    top: 18px;
+    right: 18px;
+    text-align: right;
+}
+
+.ares-sim-overlay-bottom-left {
+    bottom: 18px;
+    left: 18px;
+}
+
+.ares-sim-overlay-bottom-right {
+    right: 18px;
+    bottom: 18px;
+    text-align: right;
+}
+
+#ares-sim-render-status {
+    color: #7bc98a;
+}
+
+/* ==========================================
+   CENTER CROSSHAIR
+========================================== */
+
+.ares-sim-crosshair {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    width: 25px;
+    height: 25px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0.55;
+}
+
+.ares-sim-crosshair::before,
+.ares-sim-crosshair::after {
+    position: absolute;
+    content: "";
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.ares-sim-crosshair::before {
+    top: 12px;
+    left: 0;
+    width: 25px;
+    height: 1px;
+}
+
+.ares-sim-crosshair::after {
+    top: 0;
+    left: 12px;
+    width: 1px;
+    height: 25px;
+}
+
+.ares-sim-crosshair span {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 5px;
+    height: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+}
+
+/* ==========================================
+   CONTROL PANEL
+========================================== */
+
+.ares-sim-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    align-items: center;
+    gap: 24px;
+    padding: 22px;
+    background: #101318;
+    border-top: 1px solid var(--sim-border);
+}
+
+.ares-sim-control-group {
+    min-width: 0;
+}
+
+.ares-sim-control-label {
+    display: block;
+    margin-bottom: 11px;
+    color: #aaa39d;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+.ares-sim-button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.ares-sim-button {
+    min-height: 37px;
+    padding: 0 15px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 4px;
+    background: #191d23;
+    color: #d8d3cd;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ares-sim-button:hover:not(:disabled) {
+    border-color: var(--sim-orange);
+    color: var(--sim-orange-light);
+    transform: translateY(-1px);
+}
+
+.ares-sim-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.ares-sim-button.ares-sim-primary {
+    border-color: var(--sim-orange);
+    background: var(--sim-orange);
+    color: #17100b;
+}
+
+.ares-sim-button.ares-sim-primary:hover:not(:disabled) {
+    background: var(--sim-orange-light);
+    color: #17100b;
+}
+
+.ares-sim-button.active {
+    border-color: rgba(241, 138, 69, 0.65);
+    background: rgba(241, 138, 69, 0.12);
+    color: var(--sim-orange-light);
+}
+
+/* ==========================================
+   SPEED SLIDER
+========================================== */
+
+.ares-sim-speed-control label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.ares-sim-speed-control label .ares-sim-control-label {
+    margin-bottom: 0;
+}
+
+.ares-sim-speed-control label strong {
+    color: var(--sim-orange-light);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 11px;
+}
+
+#ares-sim-speed {
+    width: 100%;
+    height: 5px;
+    margin-top: 18px;
+    border-radius: 10px;
+    outline: none;
+    background: #30343b;
+    accent-color: var(--sim-orange);
+    cursor: pointer;
+}
+
+/* ==========================================
+   TELEMETRY CARDS
+========================================== */
+
+.ares-sim-telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.ares-sim-telemetry-card {
+    position: relative;
+    min-width: 0;
+    min-height: 130px;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.ares-sim-telemetry-card::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45px;
+    height: 45px;
+    content: "";
+    background: radial-gradient(
+        circle at top right,
+        rgba(241, 138, 69, 0.12),
+        transparent 72%
+    );
+    pointer-events: none;
+}
+
+.ares-sim-telemetry-card > span {
+    display: block;
+    margin-bottom: 15px;
+    color: #aaa39d;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.ares-sim-telemetry-card > strong {
+    display: block;
+    color: #f2eee9;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.ares-sim-telemetry-card > small {
+    display: block;
+    margin-top: 9px;
+    color: #777d85;
+    font-size: 9px;
+    letter-spacing: 0.8px;
+}
+
+/* ==========================================
+   INFORMATION PANELS
+========================================== */
+
+.ares-sim-information {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.ares-sim-instructions,
+.ares-sim-environment {
+    min-width: 0;
+    padding: 22px;
+}
+
+.ares-sim-keyboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin: 24px 0;
+}
+
+.ares-sim-key-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.ares-sim-keyboard kbd,
+.ares-sim-instruction-list kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 29px;
+    padding: 0 7px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: #1a1e24;
+    color: #f2eee9;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ares-sim-instruction-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--sim-border);
+}
+
+.ares-sim-instruction-list p {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: #aaa39d;
+    font-size: 11px;
+}
+
+.ares-sim-instruction-list kbd {
+    min-width: 28px;
+    height: 25px;
+    font-size: 9px;
+}
+
+/* ==========================================
+   ENVIRONMENT DATA
+========================================== */
+
+.ares-sim-data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--sim-border);
+}
+
+.ares-sim-data-row span {
+    color: #9298a0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+}
+
+.ares-sim-data-row strong {
+    color: #e8e2dc;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.ares-sim-environment .risk-note {
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   LIVE ROVER VISION DASHBOARD
+========================================== */
+
+.ares-sim-ai-panel {
+    position: relative;
+    width: 100%;
+    margin-top: 18px;
+    padding: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(241, 138, 69, 0.055),
+            transparent 38%
+        ),
+        #0b0e12;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.22);
+    color: #f2eee9;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.ares-sim-ai-panel *,
+.ares-sim-ai-panel *::before,
+.ares-sim-ai-panel *::after {
+    box-sizing: border-box;
+}
+
+/* Dashboard heading */
+
+.ares-sim-ai-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-bottom: 21px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.ares-sim-ai-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--sim-orange);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.ares-sim-ai-heading h3 {
+    margin: 0;
+    color: #f2eee9;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.ares-sim-ai-state {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid rgba(123, 201, 138, 0.2);
+    border-radius: 4px;
+    background: rgba(123, 201, 138, 0.07);
+}
+
+.ares-sim-ai-state strong {
+    color: #a5d8ac;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.ares-sim-ai-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #7bc98a;
+    box-shadow: 0 0 9px rgba(123, 201, 138, 0.55);
+    animation: ares-sim-ai-pulse 1.8s infinite;
+}
+
+@keyframes ares-sim-ai-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+/* Camera and segmentation feed layout */
+
+.ares-sim-ai-feeds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 21px;
+}
+
+.ares-sim-ai-feed-card {
+    min-width: 0;
+    padding: 13px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 7px;
+    background: #11151b;
+}
+
+.ares-sim-ai-feed-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 27px;
+    margin-bottom: 11px;
+}
+
+.ares-sim-ai-feed-title > span {
+    color: #b0a9a2;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+}
+
+.ares-sim-ai-feed-title > strong {
+    color: var(--sim-orange-light);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-align: right;
+}
+
+.ares-sim-ai-image-wrap {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 4px;
+    background: #171b20;
+}
+
+.ares-sim-ai-image-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: auto;
+}
+
+.ares-sim-ai-image-tag {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    padding: 5px 7px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+    background: rgba(8, 10, 13, 0.78);
+    color: #e8e2dc;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    pointer-events: none;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.ares-sim-ai-feed-card p {
+    margin: 11px 0 1px;
+    color: #858b93;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* Frame identity row shared by both feed cards: the same frame number and
+   capture timestamp appear under the camera frame and under its mask. */
+
+.ares-sim-ai-feed-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.09);
+    color: #8c939c;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ares-sim-ai-feed-meta strong {
+    color: #f2eee9;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Terrain results */
+
+.ares-sim-ai-results {
+    margin-top: 18px;
+    padding: 19px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 7px;
+    background: #101419;
+}
+
+.ares-sim-ai-result-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ares-sim-ai-result-topline > span:first-child {
+    color: #c4bcb4;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ares-sim-ai-result-topline > span:last-child {
+    color: var(--sim-orange-light);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Four terrain classes */
+
+.ares-sim-ai-terrain-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.ares-sim-ai-terrain-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 83px;
+    padding: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 5px;
+    background: #171c22;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+.ares-sim-ai-terrain-item:hover {
+    border-color: rgba(241, 138, 69, 0.3);
+    background: #1b2027;
+}
+
+.ares-sim-ai-terrain-item span {
+    color: #9298a0;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+}
+
+.ares-sim-ai-terrain-item strong {
+    color: #f2eee9;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Class name with its palette swatch, matching the segmentation overlay. */
+
+.ares-sim-ai-terrain-item .ares-sim-ai-terrain-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ares-sim-ai-terrain-item .ares-sim-ai-terrain-label i {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 2px;
+}
+
+/* Class colour comes from the single terrain palette the segmentation
+   model uses (exposed per-item as --class-color by the dashboard JS),
+   so the legend, the mask and these cards always agree. */
+
+.ares-sim-ai-terrain-item {
+    border-top: 2px solid var(--class-color, rgba(255, 255, 255, 0.12));
+}
+
+/* Terrain rows are dimmed whenever the values on screen were not produced
+   by a live inference for the currently displayed frame. */
+
+.ares-sim-ai-terrain-grid.is-stale .ares-sim-ai-terrain-item {
+    opacity: 0.45;
+}
+
+.ares-sim-ai-terrain-grid.is-stale .ares-sim-ai-terrain-item strong {
+    color: #e4837a;
+}
+
+/* Dashboard footer */
+
+.ares-sim-ai-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 17px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ares-sim-ai-footer span {
+    color: #9298a0;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.65px;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+}
+
+#ares-sim-ai-latency {
+    color: #a5d8ac;
+}
+
+#ares-sim-ai-source {
+    text-align: right;
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+========================================== */
+
+@media (max-width: 1100px) {
+    .ares-sim-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ares-sim-speed-control {
+        grid-column: 1 / -1;
+    }
+
+    .ares-sim-telemetry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .ares-sim-viewport {
+        height: 420px;
+    }
+
+    .ares-sim-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 15px;
+    }
+
+    .ares-sim-toolbar-left,
+    .ares-sim-toolbar-right {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .ares-sim-controls {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 18px;
+    }
+
+    .ares-sim-speed-control {
+        grid-column: auto;
+    }
+
+    .ares-sim-information {
+        grid-template-columns: 1fr;
+    }
+
+    .ares-sim-overlay {
+        min-width: 0;
+        padding: 9px 10px;
+    }
+
+    .ares-sim-overlay span {
+        font-size: 8px;
+    }
+
+    .ares-sim-overlay strong {
+        font-size: 10px;
+    }
+
+    .ares-sim-overlay-top-left {
+        top: 10px;
+        left: 10px;
+    }
+
+    .ares-sim-overlay-top-right {
+        top: 10px;
+        right: 10px;
+    }
+
+    .ares-sim-overlay-bottom-left {
+        bottom: 10px;
+        left: 10px;
+    }
+
+    .ares-sim-overlay-bottom-right {
+        right: 10px;
+        bottom: 10px;
+    }
+
+    /* Live AI dashboard */
+
+    .ares-sim-ai-panel {
+        padding: 17px;
+    }
+
+    .ares-sim-ai-feeds {
+        gap: 10px;
+    }
+
+    .ares-sim-ai-feed-card {
+        padding: 9px;
+    }
+
+    .ares-sim-ai-terrain-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ares-sim-ai-terrain-item {
+        min-height: 75px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ares-sim-viewport {
+        height: 350px;
+    }
+
+    .ares-sim-pip {
+        bottom: 46px;
+        gap: 6px;
+        width: calc(100% - 24px);
+    }
+
+    .ares-sim-pip-card {
+        width: auto;
+        flex: 1;
+    }
+
+    .ares-sim-telemetry-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .ares-sim-telemetry-card {
+        min-height: 115px;
+        padding: 14px;
+    }
+
+    .ares-sim-telemetry-card > strong {
+        font-size: 22px;
+    }
+
+    .ares-sim-telemetry-card > span {
+        font-size: 8px;
+    }
+
+    .ares-sim-button {
+        flex: 1;
+        padding: 0 10px;
+    }
+
+    .ares-sim-instruction-list {
+        grid-template-columns: 1fr;
+    }
+
+    .ares-sim-data-row {
+        align-items: flex-start;
+    }
+
+    /* Compact AI dashboard */
+
+    .ares-sim-ai-panel {
+        padding: 13px;
+    }
+
+    .ares-sim-ai-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .ares-sim-ai-heading h3 {
+        font-size: 16px;
+    }
+
+    .ares-sim-ai-state {
+        min-height: 29px;
+    }
+
+    .ares-sim-ai-feeds {
+        grid-template-columns: 1fr;
+    }
+
+    .ares-sim-ai-feed-card {
+        padding: 11px;
+    }
+
+    .ares-sim-ai-feed-title > span {
+        font-size: 8px;
+    }
+
+    .ares-sim-ai-result-topline {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .ares-sim-ai-results {
+        padding: 13px;
+    }
+
+    .ares-sim-ai-terrain-item {
+        padding: 12px;
+    }
+
+    .ares-sim-ai-terrain-item strong {
+        font-size: 19px;
+    }
+
+    .ares-sim-ai-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #ares-sim-ai-source {
+        text-align: left;
+    }
+}

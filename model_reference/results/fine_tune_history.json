@@ -1,0 +1,194 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.15981782891002355,
+    "val_mIoU": 0.8086,
+    "val_iou": {
+      "soil": 0.9357,
+      "bedrock": 0.9296,
+      "sand": 0.8496,
+      "big rock": 0.5197
+    },
+    "val_precision": {
+      "soil": 0.9742,
+      "bedrock": 0.962,
+      "sand": 0.8931,
+      "big rock": 0.7993
+    },
+    "val_recall": {
+      "soil": 0.9594,
+      "bedrock": 0.965,
+      "sand": 0.9458,
+      "big rock": 0.5977
+    },
+    "minutes": 0.53
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.14930664252221973,
+    "val_mIoU": 0.7969,
+    "val_iou": {
+      "soil": 0.9281,
+      "bedrock": 0.9214,
+      "sand": 0.8347,
+      "big rock": 0.5034
+    },
+    "val_precision": {
+      "soil": 0.983,
+      "bedrock": 0.955,
+      "sand": 0.8659,
+      "big rock": 0.7634
+    },
+    "val_recall": {
+      "soil": 0.9433,
+      "bedrock": 0.9632,
+      "sand": 0.9587,
+      "big rock": 0.5964
+    },
+    "minutes": 0.86
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.13421159311642056,
+    "val_mIoU": 0.7878,
+    "val_iou": {
+      "soil": 0.9397,
+      "bedrock": 0.9314,
+      "sand": 0.8569,
+      "big rock": 0.4234
+    },
+    "val_precision": {
+      "soil": 0.974,
+      "bedrock": 0.9551,
+      "sand": 0.9223,
+      "big rock": 0.831
+    },
+    "val_recall": {
+      "soil": 0.9639,
+      "bedrock": 0.974,
+      "sand": 0.9236,
+      "big rock": 0.4632
+    },
+    "minutes": 1.18
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.11753959157108482,
+    "val_mIoU": 0.7955,
+    "val_iou": {
+      "soil": 0.9341,
+      "bedrock": 0.9312,
+      "sand": 0.8291,
+      "big rock": 0.4877
+    },
+    "val_precision": {
+      "soil": 0.9757,
+      "bedrock": 0.9652,
+      "sand": 0.8641,
+      "big rock": 0.8403
+    },
+    "val_recall": {
+      "soil": 0.9563,
+      "bedrock": 0.9635,
+      "sand": 0.9535,
+      "big rock": 0.5376
+    },
+    "minutes": 1.5
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.10767035003191505,
+    "val_mIoU": 0.794,
+    "val_iou": {
+      "soil": 0.9392,
+      "bedrock": 0.9313,
+      "sand": 0.8433,
+      "big rock": 0.4623
+    },
+    "val_precision": {
+      "soil": 0.9683,
+      "bedrock": 0.9622,
+      "sand": 0.9045,
+      "big rock": 0.8441
+    },
+    "val_recall": {
+      "soil": 0.969,
+      "bedrock": 0.9667,
+      "sand": 0.9258,
+      "big rock": 0.5055
+    },
+    "minutes": 1.83
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.09684182438585494,
+    "val_mIoU": 0.8051,
+    "val_iou": {
+      "soil": 0.9379,
+      "bedrock": 0.9302,
+      "sand": 0.8446,
+      "big rock": 0.5076
+    },
+    "val_precision": {
+      "soil": 0.9773,
+      "bedrock": 0.9596,
+      "sand": 0.8952,
+      "big rock": 0.7804
+    },
+    "val_recall": {
+      "soil": 0.9588,
+      "bedrock": 0.9681,
+      "sand": 0.9373,
+      "big rock": 0.5921
+    },
+    "minutes": 2.15
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.09282825190841762,
+    "val_mIoU": 0.8062,
+    "val_iou": {
+      "soil": 0.9384,
+      "bedrock": 0.9327,
+      "sand": 0.8412,
+      "big rock": 0.5123
+    },
+    "val_precision": {
+      "soil": 0.9752,
+      "bedrock": 0.9646,
+      "sand": 0.8822,
+      "big rock": 0.8562
+    },
+    "val_recall": {
+      "soil": 0.9613,
+      "bedrock": 0.9657,
+      "sand": 0.9477,
+      "big rock": 0.5605
+    },
+    "minutes": 2.48
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.09391286567924849,
+    "val_mIoU": 0.811,
+    "val_iou": {
+      "soil": 0.9396,
+      "bedrock": 0.9336,
+      "sand": 0.8459,
+      "big rock": 0.5249
+    },
+    "val_precision": {
+      "soil": 0.9714,
+      "bedrock": 0.9617,
+      "sand": 0.9083,
+      "big rock": 0.8545
+    },
+    "val_recall": {
+      "soil": 0.9664,
+      "bedrock": 0.9696,
+      "sand": 0.9249,
+      "big rock": 0.5765
+    },
+    "minutes": 2.8
+  }
+]

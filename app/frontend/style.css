@@ -1,4 +1,3 @@
-
 :root {
     --bg: #090b0e;
     --sidebar: #080a0c;
@@ -2127,5 +2126,545 @@ a {
 
     .selection-card h3 {
         font-size: 14px;
+    }
+}
+
+/* ==================================================
+   ARES — GLOBAL TYPOGRAPHY ENHANCEMENT
+================================================== */
+
+/* Sidebar and navigation */
+.brand-copy p {
+    font-size: 11px;
+}
+
+.sidebar-label {
+    font-size: 12px;
+}
+
+.nav-link {
+    font-size: 15px;
+}
+
+.sidebar-mission p {
+    font-size: 11px;
+}
+
+.sidebar-version {
+    font-size: 11px;
+}
+
+/* Top bar */
+.breadcrumb {
+    font-size: 13px;
+}
+
+.mission-chip,
+.system-status {
+    font-size: 12px;
+}
+
+/* Hero section */
+.stage-kicker {
+    font-size: 12px;
+}
+
+.stage-heading > p {
+    font-size: 16px;
+}
+
+.hero-cta {
+    font-size: 12px;
+}
+
+/* Panels */
+.panel-heading {
+    font-size: 15px;
+}
+
+.panel-code {
+    font-size: 12px;
+}
+
+.data-label {
+    font-size: 13px;
+}
+
+/* Telemetry */
+.telemetry-values strong {
+    font-size: 24px;
+}
+
+.telemetry-status strong {
+    font-size: 16px;
+}
+
+/* Terrain overview */
+.ring-center span {
+    font-size: 11px;
+}
+
+.terrain-overview-copy > span {
+    font-size: 13px;
+}
+
+.terrain-overview-copy strong {
+    font-size: 31px;
+}
+
+.terrain-overview-copy small {
+    font-size: 12px;
+}
+
+.terrain-overview-label {
+    font-size: 13px;
+}
+
+.terrain-overview-label span:last-child {
+    font-size: 12px;
+}
+
+.terrain-card p {
+    font-size: 12px;
+}
+
+.terrain-card h2 {
+    font-size: 16px;
+}
+
+/* Image upload and preview */
+.placeholder {
+    font-size: 14px;
+}
+
+.preview-meta {
+    font-size: 12px;
+}
+
+.upload-button {
+    font-size: 13px;
+}
+
+.upload-hint {
+    font-size: 12px;
+}
+
+#analyze-btn {
+    font-size: 14px;
+}
+
+.message {
+    font-size: 13px;
+}
+
+.analysis-indicator {
+    font-size: 12px;
+}
+
+.output-caption {
+    font-size: 12px;
+}
+
+/* Mission summary */
+.summary-item > span {
+    font-size: 13px;
+}
+
+.summary-item strong {
+    font-size: 22px;
+}
+
+.summary-action {
+    font-size: 12px;
+}
+
+/* Section headings */
+.eyebrow {
+    font-size: 12px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+}
+
+.section-description {
+    font-size: 15px;
+}
+
+.module-status {
+    font-size: 12px;
+}
+
+/* Risk assessment */
+.risk-legend {
+    font-size: 13px;
+}
+
+.risk-stat > div {
+    font-size: 13px;
+}
+
+.risk-stat > strong {
+    font-size: 26px;
+}
+
+.risk-note {
+    font-size: 13px;
+}
+
+/* Route planning */
+.navigation-banner h3 {
+    font-size: 22px;
+}
+
+.navigation-banner p {
+    font-size: 15px;
+}
+
+.route-instructions p {
+    font-size: 14px;
+}
+
+.selection-card p,
+.route-result-card p {
+    font-size: 13px;
+}
+
+.selection-card h3 {
+    font-size: 18px;
+}
+
+#find-path-btn {
+    font-size: 14px;
+}
+
+.reset-button {
+    font-size: 13px;
+}
+
+.route-result-card h2 {
+    font-size: 32px;
+}
+
+/* Footer */
+.footer-brand {
+    font-size: 22px;
+}
+
+.workspace-footer p {
+    font-size: 11px;
+}
+
+/* ==================================================
+   RESPONSIVE FONT ADJUSTMENTS
+================================================== */
+
+@media (max-width: 1050px) {
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .summary-item strong {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 800px) {
+    .breadcrumb {
+        font-size: 11px;
+    }
+
+    .telemetry-values strong {
+        font-size: 20px;
+    }
+
+    .terrain-card p {
+        font-size: 11px;
+    }
+
+    .terrain-card h2 {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .stage-kicker {
+        font-size: 8px;
+    }
+
+    .stage-heading > p {
+        font-size: 13px;
+    }
+
+    .hero-cta {
+        font-size: 10px;
+    }
+
+    .panel-heading {
+        font-size: 14px;
+    }
+
+    .data-label {
+        font-size: 12px;
+    }
+
+    .summary-item > span {
+        font-size: 10px;
+    }
+
+    .summary-item strong {
+        font-size: 16px;
+    }
+
+    .section-title h2 {
+        font-size: 27px;
+    }
+
+    .section-description {
+        font-size: 13px;
+    }
+
+    .risk-legend {
+        font-size: 11px;
+    }
+
+    .risk-stat > div {
+        font-size: 12px;
+    }
+
+    .navigation-banner h3 {
+        font-size: 18px;
+    }
+
+    .navigation-banner p {
+        font-size: 13px;
+    }
+
+    .route-instructions p {
+        font-size: 12px;
+    }
+
+    .selection-card h3 {
+        font-size: 15px;
+    }
+
+    .route-result-card h2 {
+        font-size: 27px;
+    }
+}
+
+/* ==================================================
+   ARES — LARGE NUMERICAL VALUES
+================================================== */
+
+/* Telemetry readings */
+.telemetry-values strong {
+    font-size: 30px !important;
+}
+
+/* Terrain score in circular indicator */
+.ring-center strong {
+    font-size: 32px !important;
+}
+
+/* Overall terrain score */
+.terrain-overview-copy strong {
+    font-size: 38px !important;
+}
+
+/* Individual terrain percentages */
+.terrain-card h2 {
+    font-size: 27px !important;
+}
+
+/* Mission summary numbers */
+.summary-item strong {
+    font-size: 27px !important;
+}
+
+/* Risk map statistics */
+.risk-stat > strong {
+    font-size: 32px !important;
+}
+
+/* Route planning results */
+.route-result-card h2 {
+    font-size: 38px !important;
+}
+
+/* Route comparison results */
+#shortest-length,
+#shortest-cost,
+#shortest-cells,
+#safest-length,
+#safest-cost,
+#safest-cells,
+#balanced-length,
+#balanced-cost,
+#balanced-cells {
+    font-size: 27px !important;
+}
+
+/* Keep numbers readable on smaller screens */
+@media (max-width: 600px) {
+    .telemetry-values strong {
+        font-size: 25px !important;
+    }
+
+    .ring-center strong {
+        font-size: 27px !important;
+    }
+
+    .terrain-overview-copy strong {
+        font-size: 32px !important;
+    }
+
+    .terrain-card h2 {
+        font-size: 17px !important;
+    }
+
+    .summary-item strong {
+        font-size: 20px !important;
+    }
+
+    .risk-stat > strong {
+        font-size: 27px !important;
+    }
+
+    .route-result-card h2 {
+        font-size: 31px !important;
+    }
+}
+
+/* ==================================================
+   ARES — NORMAL TEXT READABILITY
+================================================== */
+
+/* Sidebar */
+.nav-link { font-size: 16px !important; }
+.sidebar-label { font-size: 13px !important; }
+.sidebar-mission p { font-size: 12px !important; }
+.sidebar-mission h3 { font-size: 16px !important; }
+
+/* Top navigation */
+.breadcrumb { font-size: 14px !important; }
+.mission-chip,
+.system-status { font-size: 13px !important; }
+
+/* Hero section */
+.stage-kicker { font-size: 13px !important; }
+.stage-heading > p { font-size: 17px !important; }
+.hero-cta { font-size: 13px !important; }
+
+/* Panel headings and labels */
+.panel-heading { font-size: 16px !important; }
+.panel-code { font-size: 13px !important; }
+.data-label { font-size: 14px !important; }
+
+/* Terrain information */
+.ring-center span { font-size: 12px !important; }
+.terrain-overview-copy > span { font-size: 14px !important; }
+.terrain-overview-copy small { font-size: 13px !important; }
+.terrain-overview-label { font-size: 14px !important; }
+.terrain-overview-label span:last-child { font-size: 12px !important; }
+.terrain-card p { font-size: 13px !important; }
+
+/* Image upload and preview */
+.placeholder { font-size: 15px !important; }
+.preview-meta { font-size: 12px !important; }
+.upload-button { font-size: 14px !important; }
+.upload-hint { font-size: 13px !important; }
+#analyze-btn { font-size: 15px !important; }
+.message { font-size: 14px !important; }
+.analysis-indicator { font-size: 13px !important; }
+.output-caption { font-size: 12px !important; }
+
+/* Mission summary labels */
+.summary-item > span { font-size: 13px !important; }
+.summary-action { font-size: 13px !important; }
+
+/* Section headings and descriptions */
+.eyebrow { font-size: 13px !important; }
+.section-description { font-size: 16px !important; }
+.module-status { font-size: 13px !important; }
+
+/* Risk assessment */
+.risk-legend { font-size: 13px !important; }
+.risk-stat > div { font-size: 14px !important; }
+.risk-note { font-size: 14px !important; }
+
+/* Route planning */
+.navigation-banner h3 { font-size: 23px !important; }
+.navigation-banner p { font-size: 15px !important; }
+.route-instructions p { font-size: 15px !important; }
+.selection-card p,
+.route-result-card p { font-size: 14px !important; }
+.selection-card h3 { font-size: 19px !important; }
+#find-path-btn { font-size: 15px !important; }
+.reset-button { font-size: 14px !important; }
+
+/* Footer */
+.workspace-footer p { font-size: 12px !important; }
+
+/* Mobile readability */
+@media (max-width: 600px) {
+    .stage-heading > p { font-size: 20px !important; }
+    .panel-heading { font-size: 20px !important; }
+    .data-label { font-size: 20px !important; }
+    .placeholder { font-size: 20px !important; }
+    .message { font-size: 20px !important; }
+    .section-description { font-size: 20px !important; }
+    .risk-legend { font-size: 20px !important; }
+    .risk-stat > div { font-size: 20px !important; }
+    .navigation-banner p { font-size: 20px !important; }
+    .route-instructions p { font-size: 20px !important; }
+    .selection-card p,
+    .route-result-card p { font-size: 20px !important; }
+}
+
+
+/* ARES — OVERVIEW SPACING FIX */
+
+@media (min-width: 1051px) {
+    .mission-stage {
+        min-height: 950px !important;
+        height: 950px !important;
+    }
+}
+
+
+/* FIX: Keep classified percentage inside the circle */
+
+.ring-center {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-width: 0;
+    padding: 0 5px;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.ring-center strong {
+    max-width: 100%;
+    font-size: 20px !important;
+    line-height: 1.1;
+    white-space: nowrap;
+    letter-spacing: -0.5px;
+}
+
+.ring-center span {
+    font-size: 9px !important;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .ring-center strong {
+        font-size: 15px !important;
+    }
+
+    .ring-center span {
+        font-size: 8px !important;
     }
 }

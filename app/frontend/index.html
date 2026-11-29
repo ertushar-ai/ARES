@@ -14,6 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="simulation.css">
 </head>
 
 <body>
@@ -59,6 +60,11 @@
             <a class="nav-link" href="#navigation">
                 <span class="nav-symbol">⌖</span>
                 <span>Route planning</span>
+            </a>
+
+            <a class="nav-link" href="#ares-simulation">
+                <span class="nav-symbol">◉</span>
+                <span>3D Simulation</span>
             </a>
         </nav>
 
@@ -559,6 +565,260 @@
             </section>
 
 
+            <!-- 3D SIMULATION WORKSPACE -->
+
+            <section class="workspace-section ares-sim-section" id="ares-simulation">
+
+                <div class="section-title">
+
+                    <div>
+                        <p class="eyebrow">05 / PLANETARY SIMULATION</p>
+                        <h2>Martian surface exploration</h2>
+
+                        <p class="section-description">
+                            The rover drives itself across the Martian surface, stopping against rocks and slopes, while its camera and terrain segmentation stay live.
+                        </p>
+                    </div>
+
+                    <span class="module-status" id="ares-sim-status">
+                        INITIALIZING SIMULATION
+                    </span>
+
+                </div>
+
+
+                <!-- SIMULATION VIEWPORT -->
+
+                <div class="ares-sim-console">
+
+                    <div class="ares-sim-toolbar">
+
+                        <div class="ares-sim-toolbar-left">
+                            <span class="ares-sim-live-dot"></span>
+                            <span>LIVE SIMULATION</span>
+                            <span class="ares-sim-divider">/</span>
+                            <span id="ares-sim-mode">AUTONOMOUS DRIVE</span>
+                        </div>
+
+                        <div class="ares-sim-toolbar-right">
+                            <span>ENVIRONMENT: MARS</span>
+                            <span class="ares-sim-divider">/</span>
+                            <span id="ares-sim-clock">00:00</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="ares-sim-viewport" id="ares-sim-viewport">
+
+                        <canvas id="ares-sim-canvas"></canvas>
+
+                        <div class="ares-sim-loading" id="ares-sim-loading">
+                            <div class="ares-sim-loader"></div>
+                            <strong>INITIALIZING MARS ENVIRONMENT</strong>
+                            <span>Preparing terrain and rover systems...</span>
+                        </div>
+
+                        <div class="ares-sim-overlay ares-sim-overlay-top-left">
+                            <span>ROVER POSITION</span>
+                            <strong id="ares-sim-position">X: 0.0 / Z: 0.0</strong>
+                        </div>
+
+                        <div class="ares-sim-overlay ares-sim-overlay-top-right">
+                            <span>CAMERA MODE</span>
+                            <strong id="ares-sim-camera-mode">FOLLOW</strong>
+                        </div>
+
+                        <div class="ares-sim-crosshair" aria-hidden="true">
+                            <span></span>
+                        </div>
+
+                        <div class="ares-sim-overlay ares-sim-overlay-bottom-left">
+                            <span>SIMULATION ENVIRONMENT</span>
+                            <strong>ARES / MARS-01</strong>
+                        </div>
+
+                        <div class="ares-sim-overlay ares-sim-overlay-bottom-right">
+                            <span>RENDER STATUS</span>
+                            <strong id="ares-sim-render-status">STARTING</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- SIMULATION CONTROLS -->
+
+                    <div class="ares-sim-controls">
+
+                        <div class="ares-sim-control-group">
+
+                            <span class="ares-sim-control-label">ROVER CONTROL</span>
+
+                            <div class="ares-sim-button-row">
+
+                                <button type="button" id="ares-sim-start" class="ares-sim-button ares-sim-primary">
+                                    START
+                                </button>
+
+                                <button type="button" id="ares-sim-pause" class="ares-sim-button" disabled>
+                                    PAUSE
+                                </button>
+
+                                <button type="button" id="ares-sim-reset" class="ares-sim-button">
+                                    RESET
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="ares-sim-control-group">
+
+                            <span class="ares-sim-control-label">CAMERA</span>
+
+                            <div class="ares-sim-button-row">
+
+                                <button type="button" id="ares-sim-follow" class="ares-sim-button active">
+                                    FOLLOW
+                                </button>
+
+                                <button type="button" id="ares-sim-orbit" class="ares-sim-button">
+                                    ORBIT
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="ares-sim-control-group ares-sim-speed-control">
+
+                            <label for="ares-sim-speed">
+                                <span class="ares-sim-control-label">MOVEMENT SPEED</span>
+                                <strong id="ares-sim-speed-value">50%</strong>
+                            </label>
+
+                            <input
+                                type="range"
+                                id="ares-sim-speed"
+                                min="10"
+                                max="100"
+                                value="50"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LIVE ROVER TELEMETRY -->
+
+                <div class="ares-sim-telemetry-grid">
+
+                    <div class="glass-panel ares-sim-telemetry-card">
+                        <span>ROVER SPEED</span>
+                        <strong id="ares-sim-speed-reading">0.0</strong>
+                        <small>SIMULATED M/S</small>
+                    </div>
+
+                    <div class="glass-panel ares-sim-telemetry-card">
+                        <span>HEADING</span>
+                        <strong id="ares-sim-heading">000°</strong>
+                        <small>DEGREES</small>
+                    </div>
+
+                    <div class="glass-panel ares-sim-telemetry-card">
+                        <span>DISTANCE TRAVELLED</span>
+                        <strong id="ares-sim-distance">0.0</strong>
+                        <small>SIMULATED METRES</small>
+                    </div>
+
+                    <div class="glass-panel ares-sim-telemetry-card">
+                        <span>BATTERY ESTIMATE</span>
+                        <strong id="ares-sim-battery">100%</strong>
+                        <small>SIMULATED CAPACITY</small>
+                    </div>
+
+                </div>
+
+
+                <div class="ares-sim-information">
+
+                    <div class="glass-panel ares-sim-instructions">
+
+                        <div class="panel-heading">
+                            <span>ROVER CONTROL GUIDE</span>
+                            <span class="panel-code">CTRL / 01</span>
+                        </div>
+
+                        <div class="ares-sim-keyboard">
+
+                            <div class="ares-sim-key-row">
+                                <kbd>W</kbd>
+                            </div>
+
+                            <div class="ares-sim-key-row">
+                                <kbd>A</kbd>
+                                <kbd>S</kbd>
+                                <kbd>D</kbd>
+                            </div>
+
+                        </div>
+
+                        <div class="ares-sim-instruction-list">
+                            <p><kbd>W</kbd> Move forward</p>
+                            <p><kbd>S</kbd> Move backward</p>
+                            <p><kbd>A</kbd> Steer left</p>
+                            <p><kbd>D</kbd> Steer right</p>
+                            <p><kbd>SPACE</kbd> Brake</p>
+                            <p><kbd>R</kbd> Reset rover</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="glass-panel ares-sim-environment">
+
+                        <div class="panel-heading">
+                            <span>ENVIRONMENT DATA</span>
+                            <span class="panel-code">ENV / 02</span>
+                        </div>
+
+                        <div class="ares-sim-data-row">
+                            <span>PLANET</span>
+                            <strong>MARS</strong>
+                        </div>
+
+                        <div class="ares-sim-data-row">
+                            <span>TERRAIN GENERATION</span>
+                            <strong>PROCEDURAL</strong>
+                        </div>
+
+                        <div class="ares-sim-data-row">
+                            <span>ROVER STATUS</span>
+                            <strong id="ares-sim-rover-status">STANDBY</strong>
+                        </div>
+
+                        <div class="ares-sim-data-row">
+                            <span>CONTROL SYSTEM</span>
+                            <strong>LOCAL SIMULATION</strong>
+                        </div>
+
+                        <p class="risk-note">
+                            Rover movement, terrain elevation and telemetry are simulated.
+                            They do not represent real rover sensor readings or NASA mission data.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
             <!-- FOOTER -->
 
             <footer class="workspace-footer">
@@ -578,55 +838,75 @@
 </div>
 
 
+<!-- EXISTING ARES APPLICATION SCRIPTS -->
+
 <script src="script.js"></script>
+<script src="traversability.js"></script>
+<script src="route-comparison.js"></script>
+<script src="mission-mode.js"></script>
+
+<!-- MISSION PLANNER: interactive terrain map + genuine A* route planning -->
+
+<script src="mission-planner.js"></script>
+
+<!-- LIVE ANALYTICS: four graphs fed by the real model / rover / route data -->
+
+<script src="analytics.js"></script>
+
+<!-- NEW 3D SIMULATION MODULE -->
+
+<script type="module" src="simulation.js"></script>
 
 
-<!-- SIDEBAR NAVIGATION -->
+<!-- SINGLE SIDEBAR NAVIGATION CONTROLLER -->
 
 <script>
 (() => {
+    "use strict";
 
-    const navLinks = Array.from(
-        document.querySelectorAll(".nav-link")
-    );
-
-    const navIndicator = document.querySelector(".nav-indicator");
     const navContainer = document.querySelector(".side-nav");
-
-    const risk = document.getElementById("risk");
-    const navigation = document.getElementById("navigation");
-
+    const navIndicator = document.querySelector(".nav-indicator");
     const currentSectionLabel = document.getElementById("current-section");
 
-    if (
-        !navLinks.length ||
-        !navIndicator ||
-        !navContainer ||
-        !risk ||
-        !navigation
-    ) {
-        return;
-    }
+    if (!navContainer || !navIndicator) return;
+
+    const sectionIds = [
+        "overview",
+        "input",
+        "analysis",
+        "risk",
+        "navigation",
+        "ares-mission-mode",
+        "ares-mission-planner",
+        "ares-simulation",
+        "ares-analytics"
+    ];
 
     let activeSection = "overview";
-    let programmaticScroll = false;
-    let scrollTicking = false;
-    let unlockTimer = null;
+    let scrollFrame = null;
+    let navigationInProgress = false;
+    let navigationFallback = null;
 
+    function getNavigationLink(id) {
+        return navContainer.querySelector(
+            `.nav-link[href="#${id}"]`
+        );
+    }
 
-    // Update the active link, indicator and breadcrumb together.
+    function getSectionElement(id) {
+        return document.getElementById(id);
+    }
 
     function setActiveNavigation(id) {
-
-        const activeLink = navLinks.find(link => {
-            return link.getAttribute("href") === "#" + id;
-        });
+        const activeLink = getNavigationLink(id);
 
         if (!activeLink) return;
 
         activeSection = id;
 
-        navLinks.forEach(link => {
+        const links = navContainer.querySelectorAll(".nav-link");
+
+        links.forEach(link => {
             link.classList.toggle("active", link === activeLink);
         });
 
@@ -636,204 +916,172 @@
         const indicatorTop =
             linkRect.top - navRect.top + navContainer.scrollTop;
 
+        navIndicator.style.height = `${linkRect.height}px`;
+
         navIndicator.style.transform =
             `translate3d(0, ${indicatorTop}px, 0)`;
 
-        navIndicator.style.height = `${linkRect.height}px`;
-
         if (currentSectionLabel) {
-
             const label = activeLink.querySelector("span:nth-child(2)");
 
             if (label) {
                 currentSectionLabel.textContent =
                     label.textContent.trim().toUpperCase();
             }
-
         }
     }
 
+    function detectActiveSection() {
+        const activationLine = Math.min(
+            220,
+            Math.max(120, window.innerHeight * 0.35)
+        );
 
-    // Handle all internal navigation links ourselves.
-    // Prevent native anchor scrolling from competing with navigation state.
+        let selectedSection = "overview";
+        let selectedTop = -Infinity;
+
+        sectionIds.forEach(id => {
+            const section = getSectionElement(id);
+
+            if (!section) return;
+
+            const rect = section.getBoundingClientRect();
+
+            if (
+                rect.top <= activationLine &&
+                rect.top > selectedTop
+            ) {
+                selectedTop = rect.top;
+                selectedSection = id;
+            }
+        });
+
+        return selectedSection;
+    }
+
+    function updateNavigationOnScroll() {
+        if (navigationInProgress) return;
+
+        const detectedSection = detectActiveSection();
+
+        if (detectedSection !== activeSection) {
+            setActiveNavigation(detectedSection);
+        }
+    }
+
+    function scheduleScrollUpdate() {
+        if (navigationInProgress || scrollFrame !== null) return;
+
+        scrollFrame = window.requestAnimationFrame(() => {
+            scrollFrame = null;
+            updateNavigationOnScroll();
+        });
+    }
+
+    function beginNavigation(id, target) {
+        setActiveNavigation(id);
+
+        navigationInProgress = true;
+
+        if (navigationFallback !== null) {
+            clearTimeout(navigationFallback);
+        }
+
+        target.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        navigationFallback = window.setTimeout(() => {
+            finishNavigation();
+        }, 6000);
+    }
+
+    function finishNavigation() {
+        if (!navigationInProgress) return;
+
+        navigationInProgress = false;
+
+        if (navigationFallback !== null) {
+            clearTimeout(navigationFallback);
+            navigationFallback = null;
+        }
+
+        if (scrollFrame !== null) {
+            cancelAnimationFrame(scrollFrame);
+            scrollFrame = null;
+        }
+
+        updateNavigationOnScroll();
+    }
 
     document.addEventListener("click", event => {
-
-        const link = event.target.closest('a[href^="#"]');
+        const link = event.target.closest(".side-nav .nav-link");
 
         if (!link) return;
 
-        const id = link.getAttribute("href").slice(1);
-        const target = document.getElementById(id);
+        const href = link.getAttribute("href");
+
+        if (!href || !href.startsWith("#")) return;
+
+        const id = href.slice(1);
+        const target = getSectionElement(id);
 
         if (!target) return;
 
-        const isNavigationLink = navLinks.some(nav => {
-            return nav.getAttribute("href") === "#" + id;
-        });
-
-        if (!isNavigationLink) return;
-
         event.preventDefault();
 
-        // Activate the clicked destination immediately.
-
-        setActiveNavigation(id);
-
-        // Update the URL without triggering another native scroll.
-
-        if (window.location.hash !== "#" + id) {
-            history.pushState(null, "", "#" + id);
+        if (window.location.hash !== href) {
+            history.pushState(null, "", href);
         }
 
-        // Lock scroll-based navigation while smooth scrolling is running.
-
-        programmaticScroll = true;
-
-        if (unlockTimer) {
-            clearTimeout(unlockTimer);
-        }
-
-        // Fallback unlock in case scrollend is not fired.
-
-        unlockTimer = setTimeout(() => {
-            programmaticScroll = false;
-            unlockTimer = null;
-        }, 1800);
-
-        // Scroll to the selected section.
-
-        target.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
+        beginNavigation(id, target);
 
     }, true);
 
-
-    // Release the lock when the browser finishes smooth scrolling.
-
     document.addEventListener("scrollend", () => {
-
-        if (!programmaticScroll) return;
-
-        programmaticScroll = false;
-
-        if (unlockTimer) {
-            clearTimeout(unlockTimer);
-            unlockTimer = null;
-        }
-
+        finishNavigation();
     });
 
-
-    // Update navigation during manual scrolling only.
-
-    function updateNavigationOnScroll() {
-
-        if (programmaticScroll) return;
-
-        const riskTop = risk.getBoundingClientRect().top;
-        const navigationTop = navigation.getBoundingClientRect().top;
-
-        if (navigationTop <= 190) {
-
-            setActiveNavigation("navigation");
-
-        } else if (riskTop <= 190) {
-
-            setActiveNavigation("risk");
-
-        } else if (
-            activeSection === "input" ||
-            activeSection === "analysis"
-        ) {
-
-            // Keep the selected Overview panel active.
-            // Do not switch tabs while scrolling within Overview.
-
-            return;
-
-        } else {
-
-            // The user has manually returned above Risk Assessment.
-
-            setActiveNavigation("overview");
-
-        }
-
-    }
-
-
     window.addEventListener("scroll", () => {
-
-        if (scrollTicking || programmaticScroll) return;
-
-        scrollTicking = true;
-
-        window.requestAnimationFrame(() => {
-
-            updateNavigationOnScroll();
-
-            scrollTicking = false;
-
-        });
-
+        scheduleScrollUpdate();
     }, { passive: true });
-
-
-    // Reposition the indicator after viewport changes.
 
     window.addEventListener("resize", () => {
         setActiveNavigation(activeSection);
+        scheduleScrollUpdate();
     });
 
-
-    // Support browser back/forward navigation.
-
     window.addEventListener("popstate", () => {
-
         const id = window.location.hash.slice(1);
-        const target = document.getElementById(id);
+        const target = getSectionElement(id);
 
-        if (!target || !navLinks.some(link => {
-            return link.getAttribute("href") === "#" + id;
-        })) {
+        if (!target || !getNavigationLink(id)) {
+            scheduleScrollUpdate();
             return;
         }
 
-        setActiveNavigation(id);
-
-        programmaticScroll = true;
-
-        target.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
-        if (unlockTimer) {
-            clearTimeout(unlockTimer);
-        }
-
-        unlockTimer = setTimeout(() => {
-            programmaticScroll = false;
-            unlockTimer = null;
-        }, 1800);
-
+        beginNavigation(id, target);
     });
 
+    function initializeNavigation() {
+        const hash = window.location.hash.slice(1);
+        const target = getSectionElement(hash);
 
-    // Initial state.
+        if (target && getNavigationLink(hash)) {
+            setActiveNavigation(hash);
+        } else {
+            setActiveNavigation("overview");
+        }
 
-    const initialSection = window.location.hash.slice(1);
-
-    if (navLinks.some(link => {
-        return link.getAttribute("href") === "#" + initialSection;
-    })) {
-        setActiveNavigation(initialSection);
-    } else {
-        setActiveNavigation("overview");
+        window.requestAnimationFrame(() => {
+            if (!window.location.hash) {
+                updateNavigationOnScroll();
+            }
+        });
     }
+
+    initializeNavigation();
 
 })();
 </script>

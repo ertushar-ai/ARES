@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import sys
 import base64
@@ -242,9 +241,9 @@ class TerrainSegmenter:
     # ----------------------------------
 
     @torch.inference_mode()
-    def predict(self, image_bytes: bytes):
+    def predict(self, image_bytes: bytes, validate: bool = True):
 
-        # Decode uploaded image in colour.
+        # Decode image in colour.
         image_array = np.frombuffer(
             image_bytes,
             np.uint8
@@ -258,10 +257,16 @@ class TerrainSegmenter:
         if original_color is None:
             raise ValueError("Invalid image file.")
 
-        # Validate before running segmentation.
-        validation_score = self.validate_image(
-            original_color
-        )
+        # Uploaded images pass through CLIP validation.
+        # Synthetic rover-camera frames bypass this check because
+        # they are rendered by the ARES simulation rather than
+        # photographed by a physical Mars rover.
+        validation_score = None
+
+        if validate:
+            validation_score = self.validate_image(
+                original_color
+            )
 
         # Convert to grayscale for the existing U-Net.
         original = cv2.cvtColor(
@@ -291,7 +296,7 @@ class TerrainSegmenter:
 
         prediction = logits.argmax(1)[0].cpu().numpy()
 
-        # Create colored segmentation mask.
+        # Create coloured segmentation mask.
         mask = np.zeros(
             (IMAGE_SIZE, IMAGE_SIZE, 3),
             dtype=np.uint8
@@ -356,5 +361,9 @@ class TerrainSegmenter:
             "terrain_percentages": percentages,
             "segmentation_mask": encode_image(mask),
             "overlay": encode_image(overlay),
-            "validation_score": round(validation_score, 3)
+            "validation_score": (
+                round(validation_score, 3)
+                if validation_score is not None
+                else None
+            )
         }
